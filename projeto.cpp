@@ -12,6 +12,7 @@ int codAnimal = 20;
 using namespace std;
 
 struct Tutor{
+    int animais;
     int id;
     string nome;
     string endereco;
@@ -79,6 +80,7 @@ void cadastrarA(Animal *an, Tutor vet[]){
         int id = vet[i].id;
         if(iddTutor == id){
             an->tutor = vet[i];
+            vet[i].animais++;
         }
 
     }
@@ -96,6 +98,12 @@ void buscarAnimais(int id, Animal vet[]){
         if( id == vet[i].tutor.id){
             cout <<"Animais desse Tutor: " << vet[i].especie << endl;
         }
+    }
+}
+void relatorio( Tutor vet[]){
+    for(int i=0; i < posTutor; i++){
+        cout << "Tutor: " << vet[i].nome << endl;
+        cout << "Animais Cadastrados: " << vet[i].animais << endl;
     }
 }
 int main (){
@@ -130,6 +138,9 @@ int main (){
                 int idT;
                 cin >> idT;
                 buscarAnimais(idT, vetorAnimal);
+                break;
+            case 6:
+                relatorio(vetorTutor);
                 break;
             default:
                 cout << "Opcao Invalida. Digite novamente.....\n";
